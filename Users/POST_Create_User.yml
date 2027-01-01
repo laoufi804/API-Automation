@@ -1,0 +1,58 @@
+info:
+  name: POST_Create_User
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "name": "laoufi",
+          "username": "sadek",
+          "email": "sadek.laoufi@test.com"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // 1. Vérifier le statut HTTP de création
+        test("Le statut HTTP est 201", () => {
+            expect(res.status).to.equal(201);
+        });
+
+        // 2. Vérifier le nom envoyé
+        test("Le nom est correct", () => {
+            expect(res.body.name).to.equal("laoufi");
+        });
+
+        // 3. Vérifier le username
+        test("Le username est correct", () => {
+            expect(res.body.username).to.equal("sadek");
+        });
+
+        // 4. Vérifier l'email
+        test("L'email est correct", () => {
+            expect(res.body.email).to.equal("sadek.laoufi@test.com");
+        });
+
+        // 5. Vérifier que l'API retourne un ID
+        test("Un ID est généré", () => {
+            expect(res.body.id).to.exist;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

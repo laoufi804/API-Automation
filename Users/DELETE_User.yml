@@ -1,0 +1,38 @@
+info:
+  name: DELETE_User
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/1"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // 1. Vérifier le statut HTTP
+        test("Le statut HTTP est 200", () => {
+            expect(res.status).to.equal(200);
+        });
+
+        // 2. Vérifier que la réponse est un objet
+        test("La réponse est un objet", () => {
+            expect(res.body).to.be.an("object");
+        });
+
+        // 3. Vérifier que la réponse est vide
+        test("La réponse est vide", () => {
+            expect(res.body).to.be.empty;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

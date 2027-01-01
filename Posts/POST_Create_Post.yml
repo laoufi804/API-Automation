@@ -1,0 +1,58 @@
+info:
+  name: POST_Create_Post
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/posts"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "userId": 1,
+          "title": "Test API",
+          "body": "Publication créée dans le cadre de mon projet d'automatisation."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // 1. Vérifier le statut HTTP
+        test("Le statut HTTP est 201", () => {
+            expect(res.status).to.equal(201);
+        });
+
+        // 2. Vérifier que le serveur retourne un ID
+        test("La publication possède un ID", () => {
+            expect(res.body.id).to.exist;
+        });
+
+        // 3. Vérifier le userId
+        test("Le userId est correct", () => {
+            expect(res.body.userId).to.equal(1);
+        });
+
+        // 4. Vérifier le titre
+        test("Le titre est correct", () => {
+            expect(res.body.title).to.equal("Test API");
+        });
+
+        // 5. Vérifier le contenu
+        test("Le contenu est correct", () => {
+            expect(res.body.body).to.equal(
+              "Publication créée dans le cadre de mon projet d'automatisation."
+            );
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

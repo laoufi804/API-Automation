@@ -1,0 +1,30 @@
+info:
+  name: GET_User_Not_Found
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/999"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Vérifier que l'API retourne le statut HTTP 404
+        test("Le statut HTTP est 404", () => {
+            expect(res.status).to.equal(404);
+        });
+
+        // Vérifier que le corps de la réponse est vide
+        test("La réponse est un objet vide", () => {
+            expect(res.body).to.be.an("object").that.is.empty;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -25,4 +25,15 @@ jobs:
         run: npm install -g @usebruno/cli
 
       - name: Run API tests
-        run: bru run --env local
+        working-directory: Bruno-Collection
+        run: bru run --env local --reporter-html results.html --reporter-junit results.xml
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bruno-test-reports
+          path: |
+            Bruno-Collection/results.html
+            Bruno-Collection/results.xml
+          if-no-files-found: warn

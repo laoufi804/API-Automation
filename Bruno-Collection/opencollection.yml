@@ -6,5 +6,7 @@ bundled: false
 extensions:
   bruno:
     ignore:
+      - .github
       - node_modules
       - .git
+      

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="GET_Posts" file="Posts\GET_Posts.yml" errors="0" failures="0" skipped="0" tests="5" timestamp="2027-01-01T16:55:10.481" hostname="NX6-2609291354" time="0.608">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Posts\GET_Posts" time="0.122"/>
+    <testcase name="L'API retourne 100 publications" status="pass" classname="Posts\GET_Posts" time="0.122"/>
+    <testcase name="Chaque publication possède un ID" status="pass" classname="Posts\GET_Posts" time="0.122"/>
+    <testcase name="Chaque publication possède un titre" status="pass" classname="Posts\GET_Posts" time="0.122"/>
+    <testcase name="Chaque publication possède un userId" status="pass" classname="Posts\GET_Posts" time="0.122"/>
+  </testsuite>
+  <testsuite name="GET_Posts_By_User" file="Posts\GET_Posts_By_User.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2027-01-01T16:55:10.489" hostname="NX6-2609291354" time="0.308">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Posts\GET_Posts_By_User" time="0.103"/>
+    <testcase name="La réponse contient des publications" status="pass" classname="Posts\GET_Posts_By_User" time="0.103"/>
+    <testcase name="Toutes les publications appartiennent à l'utilisateur 1" status="pass" classname="Posts\GET_Posts_By_User" time="0.103"/>
+  </testsuite>
+  <testsuite name="POST_Create_Post" file="Posts\POST_Create_Post.yml" errors="0" failures="0" skipped="0" tests="5" timestamp="2027-01-01T16:55:10.489" hostname="NX6-2609291354" time="0.574">
+    <testcase name="Le statut HTTP est 201" status="pass" classname="Posts\POST_Create_Post" time="0.115"/>
+    <testcase name="La publication possède un ID" status="pass" classname="Posts\POST_Create_Post" time="0.115"/>
+    <testcase name="Le userId est correct" status="pass" classname="Posts\POST_Create_Post" time="0.115"/>
+    <testcase name="Le titre est correct" status="pass" classname="Posts\POST_Create_Post" time="0.115"/>
+    <testcase name="Le contenu est correct" status="pass" classname="Posts\POST_Create_Post" time="0.115"/>
+  </testsuite>
+  <testsuite name="DELETE_User" file="Users\DELETE_User.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2027-01-01T16:55:10.489" hostname="NX6-2609291354" time="0.530">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Users\DELETE_User" time="0.177"/>
+    <testcase name="La réponse est un objet" status="pass" classname="Users\DELETE_User" time="0.177"/>
+    <testcase name="La réponse est vide" status="pass" classname="Users\DELETE_User" time="0.177"/>
+  </testsuite>
+  <testsuite name="GET_Users" file="Users\GET_Users.yml" errors="0" failures="0" skipped="0" tests="6" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.358">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Users\GET_Users" time="0.060"/>
+    <testcase name="La réponse contient 10 utilisateurs" status="pass" classname="Users\GET_Users" time="0.060"/>
+    <testcase name="Chaque utilisateur possède un ID" status="pass" classname="Users\GET_Users" time="0.060"/>
+    <testcase name="Chaque ID est un nombre" status="pass" classname="Users\GET_Users" time="0.060"/>
+    <testcase name="Le premier utilisateur possède un nom" status="pass" classname="Users\GET_Users" time="0.060"/>
+    <testcase name="Le premier utilisateur possède un email" status="pass" classname="Users\GET_Users" time="0.060"/>
+  </testsuite>
+  <testsuite name="GET_User_By_ID" file="Users\GET_User_By_ID.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.451">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Users\GET_User_By_ID" time="0.113"/>
+    <testcase name="L'utilisateur possède l'ID 1" status="pass" classname="Users\GET_User_By_ID" time="0.113"/>
+    <testcase name="Le nom de l'utilisateur est Leanne Graham" status="pass" classname="Users\GET_User_By_ID" time="0.113"/>
+    <testcase name="L'utilisateur possède un email" status="pass" classname="Users\GET_User_By_ID" time="0.113"/>
+  </testsuite>
+  <testsuite name="GET_User_Not_Found" file="Users\GET_User_Not_Found.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.324">
+    <testcase name="Le statut HTTP est 404" status="pass" classname="Users\GET_User_Not_Found" time="0.162"/>
+    <testcase name="La réponse est un objet vide" status="pass" classname="Users\GET_User_Not_Found" time="0.162"/>
+  </testsuite>
+  <testsuite name="PATCH_Update_User" file="Users\PATCH_Update_User.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.549">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Users\PATCH_Update_User" time="0.183"/>
+    <testcase name="L'utilisateur possède l'ID 1" status="pass" classname="Users\PATCH_Update_User" time="0.183"/>
+    <testcase name="Le numéro de téléphone est correct" status="pass" classname="Users\PATCH_Update_User" time="0.183"/>
+  </testsuite>
+  <testsuite name="POST_Create_User" file="Users\POST_Create_User.yml" errors="0" failures="0" skipped="0" tests="5" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.378">
+    <testcase name="Le statut HTTP est 201" status="pass" classname="Users\POST_Create_User" time="0.076"/>
+    <testcase name="Le nom est correct" status="pass" classname="Users\POST_Create_User" time="0.076"/>
+    <testcase name="Le username est correct" status="pass" classname="Users\POST_Create_User" time="0.076"/>
+    <testcase name="L'email est correct" status="pass" classname="Users\POST_Create_User" time="0.076"/>
+    <testcase name="Un ID est généré" status="pass" classname="Users\POST_Create_User" time="0.076"/>
+  </testsuite>
+  <testsuite name="PUT_Update_User" file="Users\PUT_Update_User.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2027-01-01T16:55:10.490" hostname="NX6-2609291354" time="0.554">
+    <testcase name="Le statut HTTP est 200" status="pass" classname="Users\PUT_Update_User" time="0.185"/>
+    <testcase name="L'utilisateur possède l'ID 1" status="pass" classname="Users\PUT_Update_User" time="0.185"/>
+    <testcase name="L'utilisateur possède un email" status="pass" classname="Users\PUT_Update_User" time="0.185"/>
+  </testsuite>
+</testsuites>

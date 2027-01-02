@@ -25,7 +25,15 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'Bruno-Collection/results.html', allowEmptyArchive: true
+            echo 'Pipeline termine'
+        }
+
+        success {
+            echo 'Tous les tests API sont passes !'
+        }
+
+        failure {
+            echo 'Attention : certains tests ont echoue !'
         }
     }
 }

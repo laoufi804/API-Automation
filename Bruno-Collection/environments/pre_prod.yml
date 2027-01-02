@@ -1,4 +1,4 @@
-name: recette
+name: pre_prod
 variables:
   - name: baseUrl
     value: https://jsonplaceholder.typicode.com

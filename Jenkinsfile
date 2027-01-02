@@ -38,7 +38,8 @@ pipeline {
                 reportName: 'Rapport des tests API',
                 keepAll: true,
                 alwaysLinkToLastBuild: true,
-                allowMissing: true
+                allowMissing: true,
+                useWrapper: false
             ])
 
             archiveArtifacts artifacts: 'Bruno-Collection/results.html',

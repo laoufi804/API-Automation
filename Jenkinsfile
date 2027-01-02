@@ -1,6 +1,12 @@
 pipeline {
     agent any
-
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['local', 'env_test', 'pre_prod'],
+            description: 'Choisir l environnement de test'
+        )
+    }
     stages {
         stage('Checkout') {
             steps {

@@ -32,6 +32,17 @@ pipeline {
     post {
         always {
             echo 'Pipeline termine'
+            publishHTML(target: [
+                reportDir: 'Bruno-Collection',
+                reportFiles: 'results.html',
+                reportName: 'Rapport des tests API',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+
+            archiveArtifacts artifacts: 'Bruno-Collection/results.html',
+                             allowEmptyArchive: true
         }
 
         success {

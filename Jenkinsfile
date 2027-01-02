@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -18,6 +19,7 @@ pipeline {
             steps {
                 dir('Bruno-Collection') {
                     bat '"C:\\Users\\Admin\\AppData\\Roaming\\npm\\bru.cmd" run --env local --reporter-html results.html'
+                }
             }
         }
     }
@@ -28,4 +30,3 @@ pipeline {
         }
     }
 }
-

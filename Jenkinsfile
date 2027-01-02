@@ -23,7 +23,7 @@ pipeline {
         stage('Run API Tests') {
             steps {
                 dir('Bruno-Collection') {
-                    bat '"C:\\Users\\Admin\\AppData\\Roaming\\npm\\bru.cmd" run --env local --reporter-html results.html'
+                    bat "\"C:\\Users\\Admin\\AppData\\Roaming\\npm\\bru.cmd\" run --env %ENVIRONMENT% --reporter-html results.html"
                 }
             }
         }
